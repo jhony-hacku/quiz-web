@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Productos</title>
+</head>
+<body>
+    <h1>Listado de Productos</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="producto : ${productos}">
+                <td th:text="${producto.nombre}">Nombre del Producto</td>
+                <td class="precio" th:text="${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 0, 'POINT')}">0</td>
+                <td th:text="${producto.categoria}">Categoría</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
